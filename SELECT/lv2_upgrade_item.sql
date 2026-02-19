@@ -1,0 +1,13 @@
+-- 문제: 업그레이드 된 아이템 구하기
+-- 링크: https://school.programmers.co.kr/learn/courses/30/lessons/273711
+-- 학습 포인트: WHERE IN
+
+SELECT A.ITEM_ID, A.ITEM_NAME, A.RARITY
+FROM ITEM_INFO A
+JOIN ITEM_TREE B
+ON A.ITEM_ID  = B.ITEM_ID
+WHERE PARENT_ITEM_ID IN 
+(SELECT ITEM_ID
+FROM ITEM_INFO 
+WHERE RARITY = 'RARE') 
+ORDER BY ITEM_ID DESC
